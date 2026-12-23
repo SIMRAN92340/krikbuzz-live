@@ -24,9 +24,10 @@ try {
     });
   }
 } catch (error) {
-  console.error('Startup failed:', error.name === 'ZodError' ? error.issues.map((issue) => issue.message).join(' ') :
-    error.name === 'MongoServerSelectionError' ? 'MongoDB is unreachable. Check MONGO_URI and the network allowlist.' :
-      error.name);
+  // console.error('Startup failed:', error.name === 'ZodError' ? error.issues.map((issue) => issue.message).join(' ') :
+  //   error.name === 'MongoServerSelectionError' ? 'MongoDB is unreachable. Check MONGO_URI and the network allowlist.' :
+  //     error.name);
+  console.error('Startup failed:', error);
   await mongoose.disconnect();
   process.exitCode = 1;
 }
